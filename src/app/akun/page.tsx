@@ -2,6 +2,8 @@
 import { productName } from "@/lib/label";
 import { useEffect, useState } from "react";
 import { browserDb } from "@/lib/supabase";
+import Nav from "@/components/Nav";
+import Status from "@/components/Status";
 
 type Order = { ref: string; product_id: string; price_idr: number; status: string };
 
@@ -44,32 +46,33 @@ export default function Akun() {
   }
 
   return (
-    <main>
-      <a href="/" style={{ color: "inherit" }}>Kembali</a>
-      <section className="panel">
-        <h2>{user ? "Akun saya" : "Masuk atau daftar"}</h2>
+    <main className="page">
+      <Nav current="akun" />
+      <section className="wrap narrow">
+        <h1>{user ? "Akun saya" : "Masuk atau daftar"}</h1>
         {user ? (
           <>
-            <p>{user}</p>
-            <button className="cta" onClick={logout}>Keluar</button>
-            <h3>Riwayat order</h3>
-            {orders.map((o) => (
-              <div className="item" key={o.ref}>
-                <div><b>{productName(o.product_id)}</b><small>{o.ref}, Rp{o.price_idr.toLocaleString("id-ID")}</small></div>
-                <span className={`badge ${o.status}`}>{o.status}</span>
-              </div>
-            ))}
-            {!orders.length && <p>Belum ada order di akun ini.</p>}
+            <div className="who"><span>{user}</span><button className="quiet" onClick={logout}>Keluar</button></div>
+            <h2>Riwayat order</h2>
+            <div className="list">
+              {orders.map((o) => (
+                <div className="item" key={o.ref}>
+                  <div><b>{productName(o.product_id)}</b><small className="num">{o.ref}</small></div>
+                  <div className="end"><span className="num">Rp{o.price_idr.toLocaleString("id-ID")}</span><Status value={o.status} /></div>
+                </div>
+              ))}
+              {!orders.length && <p className="empty">Belum ada order di akun ini.</p>}
+            </div>
           </>
         ) : (
-          <>
-            <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-            <label>Password (minimal 6 karakter)<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
-            <button className="cta" onClick={() => auth("masuk")}>Masuk</button>
-            <button className="cta" onClick={() => auth("daftar")}>Daftar</button>
-          </>
+          <form className="panel" onSubmit={(e) => { e.preventDefault(); void auth("masuk"); }}>
+            <label>Email<input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+            <label>Password<input type="password" autoComplete="current-password" aria-describedby="pw" value={password} onChange={(e) => setPassword(e.target.value)} /><small id="pw">Minimal 6 karakter</small></label>
+            <button className="cta">Masuk</button>
+            <button className="quiet" type="button" onClick={() => auth("daftar")}>Daftar</button>
+          </form>
         )}
-        <p aria-live="polite">{msg}</p>
+        <p className="msg" aria-live="polite">{msg}</p>
       </section>
     </main>
   );
