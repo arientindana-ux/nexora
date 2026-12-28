@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap');
+:root{color-scheme:dark;--bg:#0d0e15;--navy:#1a1d33;--lav:#b3a8dd;--silver:#dfe1ec;--cyan:#8fd3dc;--line:#b3a8dd2e;--glass:linear-gradient(160deg,#2a2e5266,#14162599)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--silver);font-family:Sora,system-ui,sans-serif;line-height:1.65;background:radial-gradient(900px 600px at 10% 0,#2c2a5555,transparent),radial-gradient(800px 700px at 100% 55%,#1d4a6033,transparent),var(--bg)}
+main{max-width:1160px;margin:auto;padding:16px 20px 40px}
+nav{position:sticky;top:10px;z-index:5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding:12px 20px;border:1px solid var(--line);border-radius:20px;background:#14152499;backdrop-filter:blur(16px)}
+nav strong{font-weight:800;letter-spacing:.25em}
+nav a{text-decoration:none}
+.sound{display:flex;align-items:center;gap:8px}
+.sound button,.chips button{padding:7px 16px;border:1px solid var(--line);border-radius:99px;background:none;color:inherit;font:inherit;font-size:.8rem;cursor:pointer}
+.sound input{width:80px;accent-color:var(--lav)}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center;gap:24px;min-height:560px;margin:18px 0 32px;padding:56px clamp(22px,5vw,60px) 110px;border:1px solid var(--line);border-radius:36px;background:radial-gradient(circle at 76% 30%,#f4f0ff 0 46px,#b3a8dd66 47px 90px,#6b62a833 160px,transparent 340px),linear-gradient(180deg,#090b18,#222250 65%,#5a4a7e);box-shadow:0 40px 80px #0009}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 60%,#fff,transparent),radial-gradient(1px 1px at 45% 15%,#cff,transparent);background-size:170px 140px,120px 160px,230px 190px;animation:twinkle 6s ease-in-out infinite}
+.hero>:not(.ridge){position:relative;z-index:2}
+.ridge{position:absolute;left:0;right:0;bottom:0}
+.far{height:190px;background:#2b2856cc;clip-path:polygon(0 70%,14% 35%,27% 65%,45% 15%,62% 60%,78% 30%,100% 70%,100% 100%,0 100%)}
+.near{height:110px;background:linear-gradient(#171830,var(--bg));clip-path:polygon(0 40%,20% 75%,36% 30%,55% 80%,74% 45%,88% 70%,100% 25%,100% 100%,0 100%)}
+.eyebrow{display:inline-block;padding:5px 14px;border:1px solid var(--line);border-radius:99px;font-size:.75rem;background:#ffffff0d}
+h1{margin:18px 0;font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--lav),var(--cyan));background-clip:text;color:transparent}
+h2{margin:0 0 14px}
+input:not([type=range]),select{display:block;width:100%;margin-top:6px;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:#0d0e18cc;color:inherit;font:inherit}
+.mascot{width:min(340px,100%);margin:auto;filter:drop-shadow(0 20px 40px #b3a8ddaa);animation:float 5s ease-in-out infinite}
+.eyes{transform-origin:center;transform-box:fill-box;animation:blink 5s infinite}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button[aria-pressed=true]{background:var(--lav);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px}
+.card{padding:10px 10px 16px;text-align:left;border:1px solid var(--line);border-radius:24px;background:var(--glass);color:inherit;font:inherit;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s}
+.cover{display:grid;place-items:center;aspect-ratio:4/5;margin-bottom:12px;border-radius:16px;font-size:4.5rem;font-weight:800;color:#ffffffd9;box-shadow:inset 0 -50px 60px #0008}
+.card b,.card small{display:block;padding:0 6px}
+.card small{color:var(--lav)}
+.card:hover,.card.on{transform:translateY(-8px);border-color:var(--cyan);box-shadow:0 22px 40px #8fd3dc26}
+.panel,.how li,details{border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:blur(14px)}
+.panel{display:grid;gap:14px;max-width:520px;margin:28px 0;padding:26px;box-shadow:0 24px 50px #0007;animation:rise .4s ease}
+.cta{padding:15px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--lav),var(--cyan));color:var(--bg);font:800 1rem Sora,sans-serif;cursor:pointer;transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.how,.faq{margin-top:72px}
+.how ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:0;list-style:none;counter-reset:s}
+.how li{padding:24px;counter-increment:s}
+.how li::before{content:counter(s);display:block;font-size:2.4rem;font-weight:800;color:var(--cyan)}
+.how b{display:block}
+details{padding:16px 22px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-size:.85rem;color:var(--lav)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@supports (animation-timeline:view()){.how,.faq,.card{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}.card:hover,.card.on{animation:none}}
+@keyframes rise{from{opacity:0;translate:0 24px}}
+@keyframes float{50%{transform:translateY(-16px)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes twinkle{50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+/* Polesan: artwork, judul, navbar */
+.hero{min-height:520px;background:linear-gradient(90deg,#090b18e6 0,#090b1899 45%,#090b1833),url(/images/hero.jpg) center/cover,url(/images/hero.png) center/cover,linear-gradient(180deg,#090b18,#222250 65%,#5a4a7e)}
+h1{font-size:clamp(2.2rem,4.4vw,3.4rem);max-width:15ch}
+.mascot{width:min(240px,70%);align-self:end}
+nav{justify-content:flex-start;gap:24px;padding:10px 18px}
+nav strong{margin-right:auto}
+.sound input{appearance:none;height:4px;border-radius:9px;background:var(--line)}
+.sound input::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:var(--lav)}
+.cover{display:block}
+
+/* Sampul ikon */
+.cover{display:grid;color:#fff}
+.cover svg{width:52%;height:auto;filter:drop-shadow(0 8px 14px #0007);transition:transform .25s}
+.card:hover .cover svg{transform:scale(1.1) rotate(-4deg)}
+.ridge.far{display:none}
+
+/* Halaman Akun, Lacak order, Admin */
+main:not(:has(.hero))>a{display:inline-block;padding:8px 18px;border:1px solid var(--line);border-radius:99px;background:var(--glass);text-decoration:none;font-size:.85rem}
+main:not(:has(.hero)) .panel{margin:40px auto;padding:clamp(22px,5vw,38px);max-width:560px;background:radial-gradient(circle at 100% 0,#b3a8dd26,transparent 55%),var(--glass)}
+main:not(:has(.hero))>h1{margin:28px 0 8px}
+.panel .cta+.cta{background:none;border:1px solid var(--line);color:var(--silver)}
+.item{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#0d0e1899}
+.item b,.item small{display:block}
+small{color:var(--lav)}
+.badge{display:inline-block;padding:3px 12px;border-radius:99px;font-size:.7rem;font-weight:800;color:#f2d590;background:#f2d59022}
+.badge.SUCCESS{color:#8fe0b0;background:#8fe0b022}
+.badge.PAID,.badge.PROCESSING{color:var(--cyan);background:#8fd3dc22}
+.badge.FAILED,.badge.EXPIRED{color:#f09a9a;background:#f09a9a22}
+.badge.REFUNDING,.badge.REFUNDED{color:var(--lav);background:#b3a8dd22}
+@media (max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:12px}}
