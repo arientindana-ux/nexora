@@ -2,7 +2,9 @@
 import { productName } from "@/lib/label";
 import { useEffect, useState } from "react";
 import { browserDb } from "@/lib/supabase";
-import { NEXT } from "@/lib/status";
+import { NEXT, statusLabel } from "@/lib/status";
+import Nav from "@/components/Nav";
+import Status from "@/components/Status";
 
 type Order = { ref: string; product_id: string; price_idr: number; status: string };
 const rp = (n: number) => "Rp" + n.toLocaleString("id-ID");
@@ -33,35 +35,33 @@ export default function Admin() {
   const count = (s: string) => data?.orders.filter((o) => o.status === s).length ?? 0;
 
   return (
-    <main>
-      <style>{`
-        .stats,.row{display:grid;gap:12px}
-        .stats{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-        .box,.row{padding:18px;border-radius:18px;border:1px solid #a99fce33;background:linear-gradient(150deg,#232748cc,#15172a);box-shadow:0 12px 30px #0006}
-        .box b{display:block;font-size:1.7rem}
-        .row{margin-top:12px}
-        .row button{margin:0 8px 0 0;padding:8px 14px;border-radius:99px;border:1px solid #8fd3dc66;background:none;color:inherit;font:inherit;font-size:.8rem;cursor:pointer}
-      `}</style>
-      <a href="/" style={{ color: "inherit" }}>Kembali</a>
-      <h1>Admin</h1>
-      <p aria-live="polite">{msg}</p>
-      {data && (
-        <>
-          <div className="stats">
-            <div className="box">Order terakhir<b>{data.orders.length}</b></div>
-            <div className="box">Pending<b>{count("PENDING")}</b></div>
-            <div className="box">Sukses<b>{count("SUCCESS")}</b></div>
-            <div className="box">Komisi simulasi<b>{rp(data.commission)}</b></div>
-          </div>
-          {data.orders.map((o) => (
-            <div className="row" key={o.ref}>
-              <div><b>{productName(o.product_id)}</b> <span className={`badge ${o.status}`}>{o.status}</span><br /><small>{o.ref}, {rp(o.price_idr)}</small></div>
-              <div>{(NEXT[o.status] ?? []).map((s) => <button key={s} onClick={() => change(o, s)}>Jadikan {s}</button>)}</div>
+    <main className="page">
+      <Nav />
+      <div className="wrap">
+        <h1>Admin</h1>
+        <p className="msg" aria-live="polite">{msg}</p>
+        {data && (
+          <>
+            <dl className="stats">
+              <div><dt>Order terakhir</dt><dd>{data.orders.length}</dd></div>
+              <div><dt>Menunggu pembayaran</dt><dd>{count("PENDING")}</dd></div>
+              <div><dt>Berhasil</dt><dd>{count("SUCCESS")}</dd></div>
+              <div><dt>Komisi simulasi</dt><dd>{rp(data.commission)}</dd></div>
+            </dl>
+            <div className="list">
+              {data.orders.map((o) => (
+                <div className="item admin" key={o.ref}>
+                  <div><b>{productName(o.product_id)}</b><small className="num">{o.ref}</small></div>
+                  <span className="num price">{rp(o.price_idr)}</span>
+                  <Status value={o.status} />
+                  <div className="actions">{NEXT[o.status] && <small>Ubah ke</small>}{(NEXT[o.status] ?? []).map((s) => <button className="quiet" key={s} onClick={() => change(o, s)}>{statusLabel(s)}</button>)}</div>
+                </div>
+              ))}
+              {!data.orders.length && <p className="empty">Belum ada order.</p>}
             </div>
-          ))}
-          {!data.orders.length && <p>Belum ada order.</p>}
-        </>
-      )}
+          </>
+        )}
+      </div>
     </main>
   );
 }
